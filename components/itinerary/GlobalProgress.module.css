@@ -1,0 +1,49 @@
+.wrapper {
+  padding: 20px 20px 4px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.stats {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.stats strong {
+  color: var(--jungle);
+  font-weight: 600;
+}
+
+.track {
+  height: 8px;
+  background: var(--mist);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--moss), var(--fern));
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  min-width: 0;
+}
+
+.complete {
+  background: linear-gradient(90deg, var(--jungle), var(--moss));
+}

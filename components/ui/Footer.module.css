@@ -1,0 +1,17 @@
+.footer {
+  background: var(--deep-forest);
+  color: var(--fern);
+  text-align: center;
+  padding: 28px 20px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 300;
+  margin-top: 40px;
+}
+
+.footer span {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-light);
+  font-size: 0.78rem;
+}

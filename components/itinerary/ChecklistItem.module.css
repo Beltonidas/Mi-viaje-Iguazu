@@ -1,0 +1,78 @@
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mist);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:hover {
+  opacity: 0.85;
+}
+
+.checkboxVisual {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--moss);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.checked .checkboxVisual {
+  background: var(--jungle);
+  border-color: var(--jungle);
+}
+
+.checkmark {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.checked .checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+  flex: 1;
+  transition: color 0.2s;
+  padding-top: 1px;
+}
+
+.checked .text {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+/* Hidden native checkbox (accessible) */
+.nativeCheck {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}

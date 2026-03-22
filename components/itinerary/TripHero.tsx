@@ -12,7 +12,8 @@ export default function TripHero() {
         className={styles.image}
         sizes="100vw"
       />
-      <div className={styles.overlay}>
+      <div className={styles.darkOverlay} />
+      <div className={styles.textOverlay}>
         <p className={styles.eyebrow}>4 personas · Abril 2026</p>
         <h2 className={styles.title}>
           Nuestro <em>Itinerario</em>

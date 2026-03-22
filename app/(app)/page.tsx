@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import AppHeader from '@/components/ui/AppHeader'
 import Footer from '@/components/ui/Footer'
 import TripHero from '@/components/itinerary/TripHero'
+import TripMeta from '@/components/itinerary/TripMeta'
 import ProgressManager from '@/components/itinerary/ProgressManager'
 import type { Metadata } from 'next'
 import type { Day, PreTripGroup, UserTaskProgress, UserPreTripProgress, InfoTab, TabType } from '@/types'
@@ -38,11 +39,18 @@ function parseInfoItems(raw: unknown): { text: string }[] {
 }
 
 function buildInfoTabs(infoContent: { tab_type: string; items: unknown }[]): InfoTab[] {
-  return infoContent.map(ic => ({
-    type: ic.tab_type as TabType,
-    label: ic.tab_type,
-    items: parseInfoItems(ic.items),
-  }))
+  const merged = new Map<string, InfoTab>()
+  for (const ic of infoContent) {
+    const type = ic.tab_type as TabType
+    const items = parseInfoItems(ic.items)
+    const existing = merged.get(type)
+    if (existing) {
+      existing.items.push(...items)
+    } else {
+      merged.set(type, { type, label: type, items })
+    }
+  }
+  return Array.from(merged.values())
 }
 
 export default async function HomePage() {
@@ -126,6 +134,7 @@ export default async function HomePage() {
       <AppHeader user={user} />
       <main>
         <TripHero />
+        <TripMeta />
         <ProgressManager
           days={days}
           preTripGroups={preTripGroups}

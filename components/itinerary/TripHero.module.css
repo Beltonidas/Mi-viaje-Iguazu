@@ -10,14 +10,22 @@
   object-position: center;
 }
 
-.overlay {
+/* Capa oscura al 25% sobre la imagen */
+.darkOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(21,42,30,0.88) 0%, rgba(21,42,30,0.3) 60%, transparent 100%);
+  background: rgba(0, 0, 0, 0.50);
+}
+
+/* Texto por encima de todo */
+.textOverlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 20px 20px 24px;
+  z-index: 2;
 }
 
 .eyebrow {

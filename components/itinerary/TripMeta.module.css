@@ -1,0 +1,25 @@
+.tripMeta {
+  background: var(--parchment);
+  border-bottom: 1px solid rgba(161, 113, 79, 0.18);
+  padding: 14px 20px;
+  display: flex;
+  gap: 18px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaLabel {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  font-weight: 400;
+}
+
+.metaValue {
+  font-size: 0.82rem;
+  color: var(--earth);
+  font-weight: 600;
+}

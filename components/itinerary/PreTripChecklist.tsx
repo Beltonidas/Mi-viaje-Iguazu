@@ -12,7 +12,6 @@ interface PreTripChecklistProps {
   initialProgress: UserPreTripProgress[]
 }
 
-// Adapter to make PreTripTask compatible with Task interface for ChecklistItem
 function preTaskToTask(t: PreTripTask) {
   return { id: t.id, text: t.text, orderIndex: t.orderIndex }
 }
@@ -22,27 +21,12 @@ export default function PreTripChecklist({
   userId,
   initialProgress,
 }: PreTripChecklistProps) {
-  const [isSectionOpen, setIsSectionOpen] = useState(false)
-  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set())
+  const [isOpen, setIsOpen] = useState(false)
   const [checkedTasks, setCheckedTasks] = useState<Set<string>>(() => {
     const s = new Set<string>()
     initialProgress.forEach(p => { if (p.isCompleted) s.add(p.preTaskId) })
     return s
   })
-
-  const allTasks = groups.flatMap(g => g.tasks)
-  const totalPre = allTasks.length
-  const checkedPre = allTasks.filter(t => checkedTasks.has(t.id)).length
-
-  const toggleSection = () => setIsSectionOpen(prev => !prev)
-
-  const toggleGroup = (groupId: string) => {
-    setOpenGroups(prev => {
-      const next = new Set(prev)
-      next.has(groupId) ? next.delete(groupId) : next.add(groupId)
-      return next
-    })
-  }
 
   const handleCheck = useCallback(async (taskId: string, isCompleted: boolean) => {
     setCheckedTasks(prev => {
@@ -66,74 +50,55 @@ export default function PreTripChecklist({
   }, [userId])
 
   return (
-    <section className={`${styles.section}${isSectionOpen ? ` ${styles.open}` : ''}`}>
-      <button
-        className={styles.sectionHeader}
-        onClick={toggleSection}
-        aria-expanded={isSectionOpen}
-        aria-controls="pre-trip-body"
-      >
-        <div className={styles.sectionMeta}>
-          <span className={styles.sectionTitle}>📋 Checklist Pre-Viaje</span>
-          <span className={styles.sectionSub}>Antes de salir de casa</span>
+    <div className={styles.sectionWrapper}>
+      <div className={styles.sectionEyebrow}>Antes de partir</div>
+      <div className={styles.sectionTitle}>Checklist pre-viaje</div>
+
+      <div className={styles.preSection}>
+        <div className={styles.preHeader} onClick={() => setIsOpen(prev => !prev)}>
+          <div className={styles.preHeaderText}>
+            <div className={styles.preEyebrow}>Verificar antes de salir</div>
+            <div className={styles.preTitle}>Checklist operativo</div>
+          </div>
+          <div className={`${styles.preChevron}${isOpen ? ` ${styles.preChevronOpen}` : ''}`}>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path
+                d="M5 7l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
-        <span className={styles.badge}>{checkedPre}/{totalPre}</span>
-        <span className={styles.chevron} aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
 
-      <div id="pre-trip-body" className={styles.body} aria-hidden={!isSectionOpen}>
-        <div className={styles.bodyInner}>
-          {groups
-            .sort((a, b) => a.orderIndex - b.orderIndex)
-            .map(group => {
-              const isGroupOpen = openGroups.has(group.id)
-              const groupChecked = group.tasks.filter(t => checkedTasks.has(t.id)).length
-              const groupTotal = group.tasks.length
-
-              return (
-                <div
-                  key={group.id}
-                  className={`${styles.group}${isGroupOpen ? ` ${styles.groupOpen}` : ''}`}
-                >
-                  <div
-                    className={styles.groupHeader}
-                    onClick={() => toggleGroup(group.id)}
-                    role="button"
-                    aria-expanded={isGroupOpen}
-                  >
-                    <span className={styles.groupTitle}>
-                      <span>{group.emoji}</span>
-                      {group.title}
-                    </span>
-                    <span className={styles.groupProgress}>
-                      {groupChecked}/{groupTotal}
-                    </span>
+        <div className={`${styles.preBody}${isOpen ? ` ${styles.preBodyOpen}` : ''}`}>
+          <div className={styles.preBodyInner}>
+            {groups
+              .sort((a, b) => a.orderIndex - b.orderIndex)
+              .map(group => (
+                <div key={group.id} className={styles.preGroup}>
+                  <div className={styles.preGroupTitle}>
+                    {group.emoji} {group.title}
                   </div>
-
-                  <div className={styles.groupBody}>
-                    <ul className={styles.taskList}>
-                      {group.tasks
-                        .sort((a, b) => a.orderIndex - b.orderIndex)
-                        .map(task => (
-                          <li key={task.id}>
-                            <ChecklistItem
-                              task={preTaskToTask(task)}
-                              checked={checkedTasks.has(task.id)}
-                              onChange={handleCheck}
-                            />
-                          </li>
-                        ))}
-                    </ul>
+                  <div className={styles.checklist}>
+                    {group.tasks
+                      .sort((a, b) => a.orderIndex - b.orderIndex)
+                      .map(task => (
+                        <ChecklistItem
+                          key={task.id}
+                          task={preTaskToTask(task)}
+                          checked={checkedTasks.has(task.id)}
+                          onChange={handleCheck}
+                        />
+                      ))}
                   </div>
                 </div>
-              )
-            })}
+              ))}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

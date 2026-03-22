@@ -79,21 +79,42 @@ export default function DayCard({ day, userId, initialProgress, onGlobalUpdate }
         aria-expanded={isOpen}
         aria-controls={`day-body-${day.id}`}
       >
-        <div className={styles.dayMeta}>
-          <span className={styles.dayNumber}>Día {day.dayNumber}</span>
-          <span className={styles.dayDate}>{day.dateLabel}</span>
-          <span className={styles.dayTitle}>{day.title}</span>
+        <div className={styles.dayBadge}>
+          <span className={styles.dayNumber}>{day.dayNumber}</span>
+          <span className={styles.dayLabel}>Día</span>
         </div>
-        <div className={styles.headerRight}>
-          <span className={styles.badge}>
-            {isDone ? '✓ Completado' : `${checked}/${total}`}
-          </span>
-          <span className={styles.chevron} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </span>
+
+        <div className={styles.headerContent}>
+          <div className={styles.dateTag}>{day.dateLabel}</div>
+          <div className={styles.dayTitle}>{day.title}</div>
+          <div className={styles.progressMini}>
+            <div className={styles.progressTrack}>
+              <div
+                className={styles.progressFill}
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <span className={styles.progressText}>
+              {checked}/{total}
+            </span>
+          </div>
         </div>
+
+        <div className={styles.chevron} aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M4 6l4 4 4-4"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
+        {isDone && (
+          <div className={styles.doneStamp}>✓ Completado</div>
+        )}
       </button>
 
       <div
@@ -102,13 +123,6 @@ export default function DayCard({ day, userId, initialProgress, onGlobalUpdate }
         aria-hidden={!isOpen}
       >
         <div className={styles.bodyInner}>
-          <div className={styles.miniProgress}>
-            <div className={styles.miniTrack}>
-              <div className={styles.miniBar} style={{ width: `${pct}%` }} />
-            </div>
-            <span className={styles.miniLabel}>{pct}%</span>
-          </div>
-
           <ul className={styles.taskList}>
             {day.tasks
               .sort((a, b) => a.orderIndex - b.orderIndex)
